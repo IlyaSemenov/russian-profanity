@@ -1,6 +1,6 @@
 {
   "name": "russian-profanity",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Detect and censor Russian profanity (mat). Поиск и цензурирование мата и брани в тексте с учётом приставок и окончаний, латинских букв вместо кириллических и знаков ударения.",
   "keywords": [
     "bad-words",
