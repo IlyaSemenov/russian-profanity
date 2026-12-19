@@ -11,13 +11,13 @@ const rules: readonly RegExp[] = [
   /^(?:в|вы|до|за|на|о|от|пере|по|под|при|про|рас|с|у)?п[иеё]з[дж]\p{Script=Cyrillic}*$/u,
   // `с` is missing because of `себя`: the prefix takes the hard sign before the root, as in `съебал`.
   // The letters after the root are those its forms continue with, and a consonant other than `т` needs more letters after it, so that the abbreviations `ЕБРР`, `ЕБС`, and `ЕБН` do not match.
-  /^(?:вы|до|за|на|об|пере|по|при|про|у|взъ|въ|изъ|объ|отъ|подъ|разъ|съ)?[её]б(?:[аеёиотуыь]\p{Script=Cyrillic}*|[клнсцщ]\p{Script=Cyrillic}+)?$/u,
+  /^(?:вы|до|за|на|об|пере|по|при|про|у|взъ|въ|изъ|невъ|объ|отъ|подъ|разъ|съ)?[её]б(?:[аеёиотуыь]\p{Script=Cyrillic}*|[клнсцщ]\p{Script=Cyrillic}+)?$/u,
   /^[её]пта?$/u,
   /^(?:долбо|мозго)[её]б\p{Script=Cyrillic}*$/u,
   /^пид[оа]?р\p{Script=Cyrillic}*$/u,
   // `педик` allows only its case endings, because of `педикюр`.
   /^(?:педик(?:|а|у|е|ом|и|ов|ам|ами|ах)|педрил\p{Script=Cyrillic}*)$/u,
-  /^(?:муда[кч]|мудил|мудозвон)\p{Script=Cyrillic}*$/u,
+  /^(?:муда[кцч]|мудил|мудозвон)\p{Script=Cyrillic}*$/u,
   /^залуп\p{Script=Cyrillic}*$/u,
   // Endings exclude `сукно`, `суконный`, `сук`, and `сучковатый`.
   /^сук(?:а|и|у|е|ой|ою|ам|ами|ах|ин\p{Script=Cyrillic}*)$/u,
@@ -27,6 +27,8 @@ const rules: readonly RegExp[] = [
   // Endings exclude `херес`, `Херсон`, `херувим`, `Хернинг`, `Хераклес`, and `Захер`, the cake.
   /^(?:(?:до|на|не|ни)?хер(?:|а|у|ом|ам|ами|ах|ь|ью|ов\p{Script=Cyrillic}*|н(?:я|и|ю|е|ёй|ей|ёю|ею))|(?:о|по)хер\p{Script=Cyrillic}*|(?:за|от)?хер(?:ач\p{Script=Cyrillic}*|ак|акн\p{Script=Cyrillic}*))$/u,
   /^(?:дерьм|говн|жоп|шлюх|шалав)\p{Script=Cyrillic}*$/u,
+  // The adjective `говёный` takes only adjective endings, because of `говеть` and `говение`, to fast.
+  /^гов[её]н(?:ый|ая|ое|ые|ого|ой|ому|ую|ым|ом|ых|ыми)$/u,
   /^г[ао]ндон\p{Script=Cyrillic}*$/u,
 ]
 
