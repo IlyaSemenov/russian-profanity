@@ -30,7 +30,7 @@ function* matchProfanity(text: string): Generator<ProfanityMatch> {
  * Returns `undefined` when the text has none.
  *
  * @example
- * findProfanity("Опять заеба́л отчётами") // { word: "заеба́л", index: 6 }
+ * findProfanity("Начальник заеба́л своими отчётами") // { word: "заеба́л", index: 10 }
  */
 export function findProfanity(text: string): ProfanityMatch | undefined {
   for (const match of matchProfanity(text)) {
@@ -65,8 +65,8 @@ export function hasProfanity(text: string): boolean {
  * By default, replaces each letter of the word with `*`.
  *
  * @example
- * censorProfanity("Опять заебал отчётами") // "Опять ****** отчётами"
- * censorProfanity("Опять заебал отчётами", () => "[censored]") // "Опять [censored] отчётами"
+ * censorProfanity("Начальник заебал своими отчётами") // "Начальник ****** своими отчётами"
+ * censorProfanity("Начальник заебал своими отчётами", () => "[censored]") // "Начальник [censored] своими отчётами"
  */
 export function censorProfanity(
   text: string,

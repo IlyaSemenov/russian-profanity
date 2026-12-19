@@ -17,7 +17,7 @@ const requireCompared = createRequire(join(cacheDir, "package.json"))
 
 // The texts of the first table of the comparison, each showing a miss or a false positive of a package, with their profane words.
 const phrases: { text: string; profane: string[] }[] = [
-  { text: "Я ошибался. Я просто заеба́лся.", profane: ["заеба́лся"] },
+  { text: "Я не ошибался, я просто заеба́лся", profane: ["заеба́лся"] },
   { text: "Сука!", profane: ["Сука"] },
   { text: "су́ка", profane: ["су́ка"] },
   { text: "cука", profane: ["cука"] },
@@ -26,10 +26,10 @@ const phrases: { text: string; profane: string[] }[] = [
   { text: "Это просто пиздёж", profane: ["пиздёж"] },
   { text: "Он мудак", profane: ["мудак"] },
   { text: "Ну и жопа", profane: ["жопа"] },
-  { text: "Одни долбоёбы", profane: ["долбоёбы"] },
+  { text: "Кругом одни долбоёбы", profane: ["долбоёбы"] },
   { text: "Они пиздели весь вечер", profane: ["пиздели"] },
   { text: "Не неси хуйни", profane: ["хуйни"] },
-  { text: "Опять проебу дедлайн", profane: ["проебу"] },
+  { text: "Кажется, я проебу дедлайн", profane: ["проебу"] },
   { text: "Себастьян пришёл", profane: [] },
   { text: "Подстрахуй меня", profane: [] },
   { text: "Сделала педикюр", profane: [] },
