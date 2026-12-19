@@ -15,8 +15,9 @@ A match returns the word as written, so that users see the spelling of their tex
 
 ## Normalization
 
-`normalizeWord` decomposes the word to NFD, lowercases it, and removes the format characters.
-Then it removes the acute and grave accents, U+0301 and U+0300, from every letter and the other combining marks from letters written in Cyrillic, replaces the Latin lookalikes of Cyrillic letters, and composes the word back to NFC.
+`normalizeWord` decomposes the word to NFD and removes the format characters.
+Then it removes the acute and grave accents, U+0301 and U+0300, from every letter and the other combining marks from letters written in Cyrillic, replaces the Latin lookalikes of Cyrillic letters, lowercases the word, and composes it back to NFC.
+The word is lowercased last because `B`, `H`, `M`, and `T` are lookalikes only as capitals: `hax` stays Latin, while `HAX` becomes `нах`.
 Decomposing first lets a Latin `e` with a diaeresis become `ё`, whether it was written as one character or two.
 A Cyrillic letter keeps only the breve of `й` and the diaeresis of `ё`, so that `хўй` and the strikethrough `х̶у̶й̶` match and `й` stays apart from `и`.
 Latin letters keep their other combining marks: the Cyrillic marks are removed before the Latin lookalikes are replaced, so that a Latin word such as `xếp` keeps its circumflex and does not become `хер`.

@@ -91,13 +91,14 @@ describe("findProfanity", () => {
       "мyдpocть",
       "бляxa",
       "sắp xếp",
+      "hax",
     ]) {
       expect(findProfanity(text), text).toBeUndefined()
     }
   })
 
   test("matches Latin words that lookalikes turn into profane words", () => {
-    for (const word of ["hax", "HAX", "XEP"]) {
+    for (const word of ["HAX", "XEP"]) {
       expect(findProfanity(word)?.word).toBe(word)
     }
   })

@@ -6,6 +6,7 @@ describe("normalizeWord", () => {
   test("lowercases a word", () => {
     expect(normalizeWord("ЗаЕбАл")).toBe("заебал")
     expect(normalizeWord("ДОЛБОЁБ")).toBe("долбоёб")
+    expect(normalizeWord("НАХУЙ")).toBe("нахуй")
   })
 
   test("removes acute and grave stress marks", () => {
@@ -28,10 +29,14 @@ describe("normalizeWord", () => {
     expect(normalizeWord("х̶у̶й̶")).toBe("хуй")
   })
 
-  test("replaces Latin lookalike letters in either case", () => {
-    expect(normalizeWord("abcehkmoptxy")).toBe("авсенкмортху")
+  test("replaces Latin lookalike letters", () => {
     expect(normalizeWord("ABCEHKMOPTXY")).toBe("авсенкмортху")
+    expect(normalizeWord("acekopxy")).toBe("асекорху")
     expect(normalizeWord("xyй")).toBe("хуй")
+  })
+
+  test("keeps the lowercase letters whose capitals alone look like Cyrillic ones", () => {
+    expect(normalizeWord("bhmt")).toBe("bhmt")
   })
 
   test("replaces Latin lookalikes with diacritics", () => {
@@ -45,8 +50,8 @@ describe("normalizeWord", () => {
   })
 
   test("keeps other Latin letters", () => {
-    // Cyrillic `е`, `т`, and `у` replace their lookalikes.
-    expect(normalizeWord("Qwerty")).toBe("qwеrту")
+    // Cyrillic `е` and `у` replace their lookalikes.
+    expect(normalizeWord("Qwerty")).toBe("qwеrtу")
   })
 
   test("removes invisible format characters", () => {
