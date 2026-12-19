@@ -42,7 +42,7 @@ export function normalizeWord(word: string): string {
     .normalize("NFC")
 }
 
-// The combining marks that form `й` and `ё` from their lowercase Cyrillic base letters.
+// The combining marks that form `й` and `ё` from their Cyrillic base letters, in either case.
 const letterMarks: Readonly<Record<string, string>> = {
   и: "\u0306",
   И: "\u0306",
