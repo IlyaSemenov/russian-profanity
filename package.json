@@ -1,0 +1,74 @@
+{
+  "name": "russian-profanity",
+  "version": "0.0.0",
+  "description": "Detect and censor Russian profanity (mat). Поиск и цензурирование мата и брани в тексте с учётом приставок и окончаний, латинских букв вместо кириллических и знаков ударения.",
+  "keywords": [
+    "bad-words",
+    "censor",
+    "cyrillic",
+    "mat",
+    "moderation",
+    "obscenity",
+    "profanity",
+    "profanity-filter",
+    "russian",
+    "swear-words",
+    "брань",
+    "мат",
+    "цензура"
+  ],
+  "homepage": "https://github.com/IlyaSemenov/russian-profanity#readme",
+  "bugs": "https://github.com/IlyaSemenov/russian-profanity/issues",
+  "license": "MIT",
+  "author": "Ilya Semenov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IlyaSemenov/russian-profanity.git"
+  },
+  "files": [
+    "README.md",
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepare": "lefthook install",
+    "release": "changesets-release",
+    "test": "bun test",
+    "test:package": "bun run build && bun test ./tests/package/consumer.package-test.ts",
+    "types": "bun check && bun check -p tests",
+    "prepublishOnly": "bun run build",
+    "lint": "oxlint --fix && oxfmt",
+    "lint:check": "oxlint && oxfmt --check",
+    "false-positives": "bun scripts/find-false-positives.ts",
+    "compare": "bun scripts/compare/compare.ts"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "^0.18.5",
+    "@changesets/cli": "^3.2.0",
+    "@ilyasemenov/oxc-config": "^0.1.3",
+    "@tsconfig/bun": "^1.0.12",
+    "@types/bun": "^1.4.5",
+    "changesets-release": "^2.4.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "publint": "^0.3.25",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
+    "typescript-6": "npm:typescript@6.0.3"
+  },
+  "engines": {
+    "bun": ">=1.4",
+    "node": ">=24"
+  },
+  "packageManager": "bun@1.4.5"
+}
